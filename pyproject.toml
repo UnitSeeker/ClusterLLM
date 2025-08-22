@@ -1,0 +1,105 @@
+[tool.poetry]
+name = "clustering-perspective"
+version = "0.1.0"
+description = "A project for clustering and perspective analysis with granularity control"
+authors = ["Your Name <you@example.com>"]
+readme = "README.md"
+packages = [
+    { include = "granularity" },
+    { include = "perspective" }
+]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+transformers = "4.20.0"
+datasets = ">=2.2.0"
+jsonlines = "*"
+numpy = "*"
+requests = ">=2.26.0"
+scikit-learn = "1.2.0"
+scipy = "*"
+sentence-transformers = ">=2.2.0"
+tqdm = "*"
+rich = "*"
+h5py = "3.8.0"
+openai = "*"
+cython = "*"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.11.0"
+
+[tool.poetry.scripts]
+test = "pytest:main"
+tests = "pytest:main"
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--cov=granularity",
+    "--cov=perspective",
+    "--cov-branch",
+    "--cov-report=term-missing:skip-covered",
+    "--cov-report=html:htmlcov",
+    "--cov-report=xml:coverage.xml",
+    "--cov-fail-under=80",
+    "-vv"
+]
+markers = [
+    "unit: marks tests as unit tests (fast, isolated)",
+    "integration: marks tests as integration tests (may require external dependencies)",
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')"
+]
+filterwarnings = [
+    "error",
+    "ignore::UserWarning",
+    "ignore::DeprecationWarning"
+]
+
+[tool.coverage.run]
+source = ["granularity", "perspective"]
+branch = true
+parallel = true
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+    "*/__init__.py",
+    "*/setup.py",
+    "*/scripts/*",
+    "*/_*.c",
+    "*/_*.pyx"
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "def __str__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "if typing.TYPE_CHECKING:"
+]
+precision = 2
+show_missing = true
+skip_covered = false
+fail_under = 80
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
